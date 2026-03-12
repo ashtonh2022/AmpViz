@@ -1,5 +1,11 @@
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, protocol, net } from 'electron'
 import * as path from 'path'
+
+// Register custom protocol for serving local files to the renderer
+protocol.registerSchemesAsPrivileged([{
+  scheme: 'ampviz',
+  privileges: { bypassCSP: true, stream: true, supportFetchAPI: true },
+}])
 
 const isDev = !app.isPackaged
 
@@ -40,7 +46,15 @@ ipcMain.handle('dialog:openFile', async () => {
   return result.filePaths
 })
 
-app.whenReady().then(createWindow)
+app.whenReady().then(() => {
+  // Handle ampviz:// protocol — serves local files to the renderer
+  protocol.handle('ampviz', (request) => {
+    const filePath = decodeURIComponent(request.url.slice('ampviz://file/'.length))
+    return net.fetch('file://' + filePath)
+  })
+
+  createWindow()
+})
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {

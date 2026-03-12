@@ -7,6 +7,11 @@ interface FileDropProps {
   children: ReactNode
 }
 
+/** Convert an OS file path to an ampviz:// URL the renderer can fetch */
+function toAmpvizUrl(osPath: string): string {
+  return 'ampviz://file/' + encodeURIComponent(osPath)
+}
+
 function filePathToTrack(filePath: string): TrackMetadata {
   const name = filePath.split(/[/\\]/).pop() ?? filePath
   const title = name.replace(/\.[^.]+$/, '')
@@ -16,7 +21,7 @@ function filePathToTrack(filePath: string): TrackMetadata {
     artist: 'Unknown Artist',
     album: 'Unknown Album',
     duration: 0,
-    filePath,
+    filePath: toAmpvizUrl(filePath),
   }
 }
 

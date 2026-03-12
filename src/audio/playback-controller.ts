@@ -17,12 +17,12 @@ export class PlaybackController implements IPlaybackController {
   private frameBuilder = new AnalysisFrameBuilder()
   private animFrameId: number | null = null
 
-  play(): void {
+  async play(): Promise<void> {
     const store = useAppStore.getState()
     const track = store.playback.currentTrack
     if (!track?.filePath) return
 
-    this.player.play(track.filePath)
+    await this.player.play(track.filePath)
     this.ensureAnalyzer()
     this.startLoop()
     store.actions.setIsPlaying(true)
