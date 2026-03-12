@@ -1,26 +1,46 @@
-import { useAppStore } from '../core/state'
+import { useMemo } from 'react'
+import { PlaybackController } from '../audio/playback-controller'
+import { Transport } from './widgets/Transport'
+import { TrackInfo } from './widgets/TrackInfo'
+import { Visualizer } from './widgets/Visualizer'
+import { Oscilloscope } from './widgets/Oscilloscope'
+import { FrequencyBars } from './widgets/FrequencyBars'
+import { FileDrop, OpenFileButton } from './widgets/FileDrop'
 
 export function App() {
-  const isPlaying = useAppStore((s) => s.playback.isPlaying)
-  const currentTrack = useAppStore((s) => s.playback.currentTrack)
+  const controller = useMemo(() => new PlaybackController(), [])
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>AmpViz</h1>
-      </header>
-      <main className="app-main">
-        <div className="visualizer-placeholder">
-          {currentTrack
-            ? `${currentTrack.artist} — ${currentTrack.title}`
-            : 'No track loaded'}
+    <FileDrop controller={controller}>
+      <div className="app">
+        <header className="app-header">
+          <h1>AmpViz</h1>
+          <div className="header-actions">
+            <OpenFileButton controller={controller} />
+          </div>
+        </header>
+
+        <div className="app-header-info">
+          <TrackInfo />
         </div>
-      </main>
-      <footer className="app-footer">
-        <span className="status">
-          {isPlaying ? 'Playing' : 'Stopped'}
-        </span>
-      </footer>
-    </div>
+
+        <main className="app-main">
+          <Visualizer />
+        </main>
+
+        <div className="app-analysis">
+          <div className="analysis-panel">
+            <Oscilloscope />
+          </div>
+          <div className="analysis-panel">
+            <FrequencyBars />
+          </div>
+        </div>
+
+        <footer className="app-footer">
+          <Transport controller={controller} />
+        </footer>
+      </div>
+    </FileDrop>
   )
 }

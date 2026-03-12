@@ -24,46 +24,243 @@ html, body, #root {
   user-select: none;
 }
 
+/* -- Layout -- */
+
+.file-drop {
+  height: 100%;
+  position: relative;
+}
+
+.file-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 136, 0.08);
+  border: 2px dashed var(--ampviz-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--ampviz-primary);
+  z-index: 100;
+  pointer-events: none;
+}
+
 .app {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
+/* -- Header -- */
+
 .app-header {
-  padding: 8px 16px;
+  padding: 6px 12px;
   border-bottom: 1px solid var(--ampviz-border);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .app-header h1 {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ampviz-primary);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.open-file-btn {
+  background: var(--ampviz-surface);
+  color: var(--ampviz-text);
+  border: 1px solid var(--ampviz-border);
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--ampviz-font);
+}
+
+.open-file-btn:hover {
+  border-color: var(--ampviz-primary);
+  color: var(--ampviz-primary);
+}
+
+/* -- Track Info -- */
+
+.app-header-info {
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--ampviz-border);
+  flex-shrink: 0;
+}
+
+.track-info {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  align-items: baseline;
+}
+
+.track-info--empty {
+  color: var(--ampviz-text-muted);
+  font-style: italic;
+}
+
+.track-info-title {
+  font-weight: 600;
+  color: var(--ampviz-text);
+}
+
+.track-info-artist {
+  color: var(--ampviz-text-muted);
+}
+
+.track-info-album {
+  color: var(--ampviz-text-muted);
+  font-style: italic;
+}
+
+/* -- Main Visualizer -- */
+
 .app-main {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 0;
+  position: relative;
 }
 
-.visualizer-placeholder {
-  color: var(--ampviz-text-muted);
-  font-family: var(--ampviz-font-mono);
-  font-size: 14px;
+.visualizer-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
+
+/* -- Analysis Panels -- */
+
+.app-analysis {
+  display: flex;
+  height: 100px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--ampviz-border);
+}
+
+.analysis-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.analysis-panel + .analysis-panel {
+  border-left: 1px solid var(--ampviz-border);
+}
+
+.oscilloscope-canvas,
+.frequency-bars-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* -- Transport / Footer -- */
 
 .app-footer {
-  padding: 8px 16px;
   border-top: 1px solid var(--ampviz-border);
   flex-shrink: 0;
 }
 
-.status {
-  font-size: 12px;
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+.transport-btn {
+  background: none;
+  border: 1px solid var(--ampviz-border);
+  color: var(--ampviz-text);
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.transport-btn:hover {
+  border-color: var(--ampviz-primary);
+  color: var(--ampviz-primary);
+}
+
+.transport-btn--play {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.transport-seek {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seek-bar {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--ampviz-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.seek-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  background: var(--ampviz-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.transport-time {
+  font-family: var(--ampviz-font-mono);
+  font-size: 11px;
   color: var(--ampviz-text-muted);
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}
+
+.transport-volume {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.volume-slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--ampviz-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  background: var(--ampviz-text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  background: var(--ampviz-primary);
 }

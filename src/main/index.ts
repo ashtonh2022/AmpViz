@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain } from 'electron'
 import * as path from 'path'
 
 const isDev = !app.isPackaged
@@ -27,6 +27,18 @@ function createWindow() {
     win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'))
   }
 }
+
+// IPC handlers
+ipcMain.handle('dialog:openFile', async () => {
+  const result = await dialog.showOpenDialog({
+    properties: ['openFile', 'multiSelections'],
+    filters: [
+      { name: 'Audio', extensions: ['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'webm', 'opus'] },
+    ],
+  })
+  if (result.canceled) return undefined
+  return result.filePaths
+})
 
 app.whenReady().then(createWindow)
 
