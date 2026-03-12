@@ -211,21 +211,29 @@ html, body, #root {
 
 .seek-bar {
   flex: 1;
-  height: 4px;
+  height: 20px;
   -webkit-appearance: none;
   appearance: none;
-  background: var(--ampviz-border);
+  background: transparent;
   outline: none;
   cursor: pointer;
 }
 
+.seek-bar::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--ampviz-border);
+  border-radius: 2px;
+}
+
 .seek-bar::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   background: var(--ampviz-primary);
   border-radius: 50%;
+  border: none;
   cursor: pointer;
+  margin-top: -4px;
 }
 
 .transport-time {
@@ -244,21 +252,29 @@ html, body, #root {
 
 .volume-slider {
   width: 100%;
-  height: 4px;
+  height: 20px;
   -webkit-appearance: none;
   appearance: none;
-  background: var(--ampviz-border);
+  background: transparent;
   outline: none;
   cursor: pointer;
 }
 
+.volume-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--ampviz-border);
+  border-radius: 2px;
+}
+
 .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   background: var(--ampviz-text-muted);
   border-radius: 50%;
+  border: none;
   cursor: pointer;
+  margin-top: -3px;
 }
 
 .volume-slider::-webkit-slider-thumb:hover {
