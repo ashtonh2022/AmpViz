@@ -1,4 +1,4 @@
-import type { AnalysisFrame } from './audio'
+import type { AnalysisFrame, PrecomputedAnalysis } from './audio'
 import type { LayoutConfig } from './ui'
 
 // -- Placeholder types (define fully when implementing) --
