@@ -4,38 +4,50 @@
 Get a working app that plays local audio, analyzes it in real-time, and shows reactive visuals.
 
 ### Audio
-- [ ] Electron shell: main process, preload, basic window
-- [ ] AudioPlayer: local file playback via Web Audio API
-- [ ] RealtimeAnalyzer: AnalyserNode wrapper, 7-band split, spectral features
-- [ ] fft-utils: band splitting, spectral centroid, spectral flux, ZCR, pitch estimate
-- [ ] Audio-reactive mock: derive beats from spectral flux, estimate BPM from onset intervals (see DD-07)
-- [ ] AnalysisFrameBuilder: merge realtime + mock precomputed, compute derived fields
-- [ ] PlaybackController: unified control API routing to AudioPlayer
+- [x] Electron shell: main process, preload, basic window
+- [x] AudioPlayer: local file playback via Web Audio API
+- [x] RealtimeAnalyzer: AnalyserNode wrapper, 7-band split, spectral features
+- [x] fft-utils: band splitting, spectral centroid, spectral flux, ZCR, pitch estimate
+- [x] Audio-reactive mock: derive beats from spectral flux, estimate BPM from onset intervals
+- [x] AnalysisFrameBuilder: merge realtime + mock precomputed, compute derived fields
+- [x] PlaybackController: unified control API routing to AudioPlayer
 
 ### Visualization
-- [ ] VisualizationEngine: Three.js scene, render loop consuming AnalysisFrame
-- [ ] VisualEventDetector: AnalysisFrame -> VisualEvents
-- [ ] One basic visualization style (wireframe terrain or particle style — something that shows off beat/frequency reactivity)
+- [x] VisualizationEngine: Three.js scene, render loop consuming AnalysisFrame
+- [x] VisualEventDetector: AnalysisFrame -> VisualEvents
+- [x] One basic visualization style (wireframe terrain)
+- [ ] Tune wireframe terrain: smoothing, better frequency-to-height mapping, beat response
 
 ### UI
-- [ ] AppState store (Zustand) with PlaybackState, AnalysisState, UIState slices
-- [ ] Basic React UI: transport controls, track info, visualizer canvas
-- [ ] File picker and drag-and-drop for loading audio
-- [ ] Oscilloscope widget (waveform display, freely resizable)
-- [ ] Frequency bars widget (spectrum display, freely resizable)
-- [ ] Clean, usable layout — not final "Classic" theme, but something presentable
+- [x] AppState store (Zustand) with PlaybackState, AnalysisState, UIState slices
+- [x] Basic React UI: transport controls, track info, visualizer canvas
+- [x] File picker and drag-and-drop for loading audio
+- [x] Oscilloscope widget (waveform display)
+- [x] Frequency bars widget (spectrum display)
+- [ ] Clean, usable layout — polish spacing, sizing, responsiveness
 
 ### Stubs
-- [ ] EssentiaWorker stub: interface + no-op (audio-reactive mock replaces its role for now)
-- [ ] CaptureBridge stub: interface + no-op
+- [x] EssentiaWorker stub: interface + no-op
+- [x] CaptureBridge stub: interface + no-op
+
+### Infrastructure
+- [x] Custom ampviz:// protocol for local file access in renderer
+- [x] File dialog IPC (main process)
+
+### Remaining for Phase 0
+- [ ] Visual quality pass: smooth vertex heights (EMA/lerp), use spectralCentroid/ZCR/pitchContour to drive distinct visual parameters, improve beat impulse feel
+- [ ] Track duration: read from decoded AudioBuffer and update store
+- [ ] Error handling for file load failures / unsupported formats
+- [ ] ID3 tag reading for track metadata (or defer to Phase 2 with LibraryScanner)
 
 ## Phase 1: Foundation
-- [ ] All TypeScript interfaces finalized (see `interfaces.md`)
-- [ ] Full AnalysisFrame with all derived fields
-- [ ] VisualEventDetector: full event translation
-- [ ] Additional visualization styles
-- [ ] Volume control, shuffle, repeat
-- [ ] Seek bar with scrubbing
+- [x] All TypeScript interfaces finalized (see `interfaces.md`)
+- [x] Full AnalysisFrame with all derived fields
+- [x] VisualEventDetector: full event translation
+- [ ] Additional visualization styles (2-3 more styles to prove the style system works)
+- [x] Volume control
+- [ ] Shuffle, repeat
+- [x] Seek bar with scrubbing
 
 ## Phase 2: Analysis + Visuals
 - [ ] MANUAL: Essentia.js WASM integration in Web Worker
