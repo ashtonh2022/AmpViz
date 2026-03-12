@@ -10,4 +10,5 @@ All interfaces are defined as `.ts` files in `src/types/`:
 | `ui.ts` | ThemePack, LayoutConfig, WidgetPlacement, AestheticConfig, CustomWidgetDef + module interface: IThemeManager |
 | `data.ts` | Playlist + module interfaces: IDatabaseManager, ITrackStore, ILibraryScanner, IPlaylistStore |
 | `spotify.ts` | SpotifyPlaylist + module interface: ISpotifyClient |
+| `integrations.ts` | IPlaybackIntegration (common interface for all playback plugins), IntegrationPlaybackState, IntegrationPlaylist, SpotifyConfig, CiderConfig |
 | `index.ts` | Re-exports everything |

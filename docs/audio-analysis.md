@@ -46,9 +46,17 @@ Implement in `frame-builder.ts`:
 
 **smoothed energy:** EMA of RMS, factor 0.15: `smoothed = smoothed * 0.85 + rms * 0.15`.
 
+## PrecomputedAnalysis Strategy
+
+Three tiers, depending on what's available for a track:
+
+1. **Downloaded analysis (best):** User can download/cache full Essentia.js analysis per track. Stored locally. Provides accurate BPM, beat positions, sections, key, onsets.
+2. **On-the-fly analysis (optional):** If no cached analysis exists, Essentia.js runs in a background queue. User can enable or disable this in settings (it uses CPU).
+3. **Audio-reactive fallback (always available):** When no pre-computed data exists (or while analysis is in progress), derive beats from real-time spectral flux and estimate BPM from onset intervals. This is the prototype's default mode.
+
 ## PrecomputedAnalysis Mock Spec
 
-The mock stub (for development before Essentia.js integration) should generate:
+For prototype development, the audio-reactive fallback replaces the mock. The original mock spec (for unit testing or offline dev):
 - BPM: random 80-140
 - Beats: evenly spaced at BPM intervals
 - Sections: 4-6 sections covering track duration (verse/chorus/bridge/intro/outro)

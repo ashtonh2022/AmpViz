@@ -57,6 +57,15 @@
 - **Viz defaults:** Tidal gradient, nebula drift (with vapor color palette).
 - **Window:** 1000x700, freely resizable.
 
+## Layout Modes
+
+Layouts are designed for two primary use cases:
+
+- **Companion mode:** AmpViz runs alongside an external music app (Spotify, Cider, etc.). Layouts focus on visualization, oscilloscope, spectrum, and analysis readouts. Transport controls are optional (playback is controlled in the music app or via integration). Library/playlist widgets are hidden or minimal.
+- **Standalone mode:** AmpViz is the music player. Layouts include the full library browser, playlist manager, transport controls, seek bar, and volume — everything needed to manage local playback without another app.
+
+Themes and layouts can target either mode or offer both as layout presets. The "Classic" theme should ship with at least one layout for each mode.
+
 ## Layout Engine
 
 - Widgets positioned via CSS `position: absolute` within a main container

@@ -56,20 +56,35 @@ Mood presets, album art palette extraction, custom/per-playlist palettes, adapti
 ### Widgets
 Transport Controls, Track Info, Visualizer Canvas, Playlist, Library Browser, Equalizer, Style Picker, Mini Mode (always-on-top), Oscilloscope, Spectrum, Clock, BPM/Key/Section displays.
 
+### Layout Modes
+- **Companion:** Runs alongside Spotify/Cider/etc. Focuses on visualization and analysis. Transport optional.
+- **Standalone:** Full music player with library, playlists, transport, seek, volume.
+
 ### Layout & Theming
 - Drag-and-drop widget positioning with snap alignment
 - Save/load/export custom layouts; widgets can pop out to separate windows
 - ThemePacks define complete experiences: layout + aesthetic + viz defaults + assets
-- Bundled themes: Classic WinAmp, Dark Minimal, Retro Radio, Cyberpunk Terminal, Vapor
+- Layouts can target companion mode, standalone mode, or offer presets for both
 
-## Spotify Integration
-OAuth 2.0 PKCE via Electron BrowserWindow. Reads playback state, controls playback, accesses playlists/library. Audio via system capture + Essentia.js (Spotify's Audio Analysis endpoints are deprecated).
+## Playback Integrations
+
+Audio from all external sources comes through system audio capture. Playback control integrations are modular — each is an optional plugin that implements a common interface.
+
+**Built-in integrations:**
+- **Spotify:** OAuth 2.0 PKCE via Electron BrowserWindow. Reads playback state, controls playback, accesses playlists/library.
+- **Cider (Apple Music):** Connects to Cider's local WebSocket/REST API. Reads playback state, controls playback, accesses library. No auth required (local connection).
+
+**Plugin architecture:** Third-party playback integrations (e.g., MusicKit JS for native Apple Music, Tidal, YouTube Music) can be added as modules implementing the same IPlaybackIntegration interface. Users provide their own auth/API credentials where required.
 
 ## Build & Distribution
 electron-builder targeting .exe/.zip (Windows), .AppImage/.deb/.rpm (Linux), .dmg (macOS). Auto-update via electron-updater, releases on GitHub.
 
-## Open Questions
-- Tab data sources: Legal API-accessible guitar tab / MusicXML databases?
-- Essentia.js perf: Benchmark offline analysis blocking time vs. background queue?
-- Capture latency: WASAPI/PulseAudio loopback ~20-50ms delay. Configurable offset needed?
-- Style transitions: Hard cut, crossfade, or parameter interpolation on section boundaries?
+## Resolved Questions
+
+**Essentia.js performance:** Users can download pre-computed analyses per track. For tracks without a cached analysis, the user can enable or disable on-the-fly analysis (background queue). When disabled, the audio-reactive mock (spectral flux beat detection) handles visualization.
+
+**Capture latency offset:** Yes — user-adjustable offset in settings for system audio capture sync.
+
+**Style transitions:** Hard cut. Crossfade as stretch goal (see DD-08).
+
+**Tab data:** Stretch goal. Two display modes planned: traditional tablature rendering (numbers on strings) and a Guitar Hero-style visualization where notes travel toward a hit boundary and burst on contact. Tab display would be its own visualization module with a theme-editable style.

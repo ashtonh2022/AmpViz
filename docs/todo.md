@@ -64,10 +64,10 @@ Get a working app that plays local audio, analyzes it in real-time, and shows re
 - [ ] Equalizer widget (per DD-05 decision)
 - [ ] Style picker widget
 
-## Phase 4: Spotify + System Capture
-- [ ] SpotifyClient: OAuth PKCE via Electron BrowserWindow
-- [ ] Spotify playback state + transport controls
-- [ ] Spotify playlist access
+## Phase 4: Integrations + System Capture
+- [ ] IPlaybackIntegration plugin interface and registration system
+- [ ] Spotify integration: OAuth PKCE, playback state/control, playlist access
+- [ ] Cider integration: local WebSocket/REST API, playback state/control, library access
 - [ ] MANUAL: WASAPI loopback capture (Windows native addon)
 - [ ] MANUAL: PulseAudio monitor capture (Linux native addon)
 - [ ] CaptureBridge: connect native capture to pipeline
@@ -87,5 +87,6 @@ Get a working app that plays local audio, analyzes it in real-time, and shows re
 - [ ] Plugin API for community styles
 - [ ] Community theme/style gallery
 - [ ] macOS audio capture docs + guided setup
-- [ ] Tab data parser (Songsterr/MusicXML)
+- [ ] Tab data: parser (Songsterr/MusicXML), traditional tab renderer, Guitar Hero-style note visualizer (notes travel toward hit boundary, burst on contact), theme-editable display style
+- [ ] Style transition crossfade (dual render + alpha blend, see DD-08)
 - [ ] Mobile companion via WebSocket

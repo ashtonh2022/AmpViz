@@ -40,5 +40,6 @@ yarn-error.log*
 # Coverage
 coverage/
 
-# Explanation docs (personal reference, not project docs)
+Personal Reference
 docs-explanation/
+docs-graph/
