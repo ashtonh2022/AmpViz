@@ -15,6 +15,7 @@ export class VisualizationEngine implements IVisualizationEngine {
   private camera: THREE.PerspectiveCamera | null = null
   private eventDetector = new VisualEventDetector()
   private animFrameId: number | null = null
+  private resizeObserver: ResizeObserver | null = null
   private lastTime = 0
 
   // Style registry and active style
@@ -44,16 +45,17 @@ export class VisualizationEngine implements IVisualizationEngine {
     this.camera.lookAt(0, 0, -4)
 
     // Handle resize
-    const observer = new ResizeObserver((entries) => {
+    this.resizeObserver = new ResizeObserver((entries) => {
+      if (!this.renderer || !this.camera) return
       for (const entry of entries) {
         const { width: w, height: h } = entry.contentRect
         if (w === 0 || h === 0) continue
-        this.renderer!.setSize(w, h, false)
-        this.camera!.aspect = w / h
-        this.camera!.updateProjectionMatrix()
+        this.renderer.setSize(w, h, false)
+        this.camera.aspect = w / h
+        this.camera.updateProjectionMatrix()
       }
     })
-    observer.observe(canvas)
+    this.resizeObserver.observe(canvas)
 
     // Set default style
     this.setStyle('wireframe-terrain')
@@ -101,6 +103,8 @@ export class VisualizationEngine implements IVisualizationEngine {
 
   dispose(): void {
     this.stopLoop()
+    this.resizeObserver?.disconnect()
+    this.resizeObserver = null
     this.activeStyle?.dispose()
     this.renderer?.dispose()
     this.renderer = null
