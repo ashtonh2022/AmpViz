@@ -1,5 +1,10 @@
 import { app, BrowserWindow, dialog, ipcMain, protocol, net } from 'electron'
 import * as path from 'path'
+import { DatabaseManager } from './database'
+import { TrackStore } from './track-store'
+import { PlaylistStore } from './playlist-store'
+import type { TrackMetadata } from '../types/state'
+import type { PrecomputedAnalysis } from '../types/audio'
 
 // Register custom protocol for serving local files to the renderer
 protocol.registerSchemesAsPrivileged([{
@@ -52,6 +57,31 @@ app.whenReady().then(() => {
     const filePath = decodeURIComponent(request.url.slice('ampviz://file/'.length))
     return net.fetch('file://' + filePath)
   })
+
+  // Initialize database and stores
+  const dbManager = new DatabaseManager()
+  const trackStore = new TrackStore(dbManager)
+  const playlistStore = new PlaylistStore(dbManager)
+
+  // Database IPC handlers — tracks
+  ipcMain.handle('db:track:get', (_e, id: string) => trackStore.getTrack(id))
+  ipcMain.handle('db:track:upsert', (_e, meta: TrackMetadata) => trackStore.upsertTrack(meta))
+  ipcMain.handle('db:track:search', (_e, query: string) => trackStore.searchTracks(query))
+
+  // Database IPC handlers — analysis cache
+  ipcMain.handle('db:analysis:get', (_e, id: string) => trackStore.getAnalysis(id))
+  ipcMain.handle('db:analysis:save', (_e, id: string, data: PrecomputedAnalysis) => trackStore.saveAnalysis(id, data))
+
+  // Database IPC handlers — playlists
+  ipcMain.handle('db:playlist:list', () => playlistStore.getPlaylists())
+  ipcMain.handle('db:playlist:get', (_e, id: string) => playlistStore.getPlaylist(id))
+  ipcMain.handle('db:playlist:create', (_e, name: string) => playlistStore.createPlaylist(name))
+  ipcMain.handle('db:playlist:addTrack', (_e, playlistId: string, trackId: string) => playlistStore.addTrack(playlistId, trackId))
+  ipcMain.handle('db:playlist:removeTrack', (_e, playlistId: string, trackId: string) => playlistStore.removeTrack(playlistId, trackId))
+
+  // Database IPC handlers — play history
+  ipcMain.handle('db:history:add', (_e, trackId: string) => playlistStore.addPlayHistory(trackId))
+  ipcMain.handle('db:history:recent', (_e, limit?: number) => playlistStore.getRecentTracks(limit))
 
   createWindow()
 })
