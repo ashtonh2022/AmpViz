@@ -182,7 +182,8 @@ Features that need deeper design docs before implementation. Grouped by phase.
 | Feature | Current State | Needs |
 |---------|---------------|-------|
 | Plugin API | One-liner | Spec: API surface (which hooks/events), sandboxing model, distribution format, versioning, community submission process |
-| Theme/style gallery | One-liner | Spec: backend/hosting, metadata schema, preview generation, rating/sorting, moderation, update mechanism |
+| Cloud backend & sync | Not started | Architecture decision: cloud DB + API for multi-device sync (trims, playlists, preferences) and theme store. SQLite remains the local replica on each device. Needs: auth system, sync protocol (conflict resolution, offline-first), hosting/infra choice, API design. Prerequisite for theme sharing and mobile sync. |
+| Theme/style gallery | One-liner | Spec: backend/hosting, metadata schema, preview generation, rating/sorting, moderation, update mechanism. Depends on cloud backend. |
 | Tab data | One-liner | Spec: source selection (Songsterr API? MusicXML files? user-provided?), parser design, traditional renderer layout, Guitar Hero renderer (note speed, hit detection, scoring?), sync with audio |
 | Theme designer | One-liner in trim-feature.md | Spec: UI layout for the designer window, device presets (dimensions), landscape/portrait/both, preview mode, export to ThemePack, publish workflow |
 | Mobile app | Outlined in trim-feature.md | Architecture decision: native (React Native? Swift/Kotlin?) vs web (PWA? Capacitor?), sync protocol with desktop, storage backend, streaming endpoint design, platform-specific UX |
