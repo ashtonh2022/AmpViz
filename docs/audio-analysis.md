@@ -63,6 +63,10 @@ For prototype development, the audio-reactive fallback replaces the mock. The or
 - Key: random from common keys
 - Onsets: beats + random offbeats
 
+## Structural Analysis
+
+Section segmentation and hierarchical labeling are specified in [`structural-analysis.md`](structural-analysis.md). That spec covers the three-level labeling scheme, boundary detection algorithms, and proposed `Section` interface changes.
+
 ## Module Boundaries
 
 | Module | Knows About | Does NOT Know About |

@@ -67,7 +67,11 @@ When implementing a module, load these files together:
 - Product spec: `AMPVIZ.md`
 - TypeScript interfaces: `src/types/` (index in `interfaces.md`)
 - Audio analysis requirements: `audio-analysis.md`
+- Hierarchical structural analysis: `structural-analysis.md`
 - Visualization requirements: `visualization.md`
 - UI/theme system: `ui-system.md`
 - Open design decisions: `design-decisions.md`
-- Phase checklist: `todo.md`
+- Song trimming, album remix, mobile app: `trim-feature.md`
+- Widget brainstorming: `widget-ideas.md`
+- Visual inspiration notes: `visualization-inspiration.md`
+- Phase checklist & documentation gaps: `todo.md`

@@ -40,6 +40,10 @@ yarn-error.log*
 # Coverage
 coverage/
 
-Personal Reference
-docs-explanation/
-docs-graph/
+# Claude Code
+.claude/
+docs/ai-workflow.md
+
+# Personal Reference
+docs/explanation/
+docs/graph/
